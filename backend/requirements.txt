@@ -1,0 +1,7 @@
+flask>=3.0,<4
+flask-cors>=4.0,<7
+pillow>=10.0
+gunicorn>=22,<24
+# Opcional: habilita o filtro_ia com OpenCV (sem ele, o filtro usa fallback Pillow e e marcado como simulado)
+# opencv-python-headless>=4.9
+# numpy (dependencia do opencv-python-headless)

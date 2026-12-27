@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment
+.env
+.env.local
+
+# Data
+data/
+backend/data/
+**/data/*.json
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+
+# Next.js
+.next/
+dist/
+build/
+
+# Editor
+.vscode/
+.idea/
+
+# Docker
+.dockerignore
+
+# Hidden
+.DS_Store
+Thumbs.db
