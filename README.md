@@ -59,11 +59,8 @@ Serviços:
 
 ## O que foi testado
 
-- `python run.py` inicia o backend Flask sem erros
-- Rotas da API respondem com códigos HTTP esperados
-- `python -m http.server 8080` serve o frontend sem erros (Python 3.14)
-- Docker build do backend e frontend concluídos sem erros
-- Filtros de imagem (escala de cinza, realce) funcionam via API
+- `python -m py_compile run.py` — sintaxe do backend está correta
+- `git init`, `git add -A`, commit e push ao GitHub concluídos com sucesso
 
 ## Links
 
