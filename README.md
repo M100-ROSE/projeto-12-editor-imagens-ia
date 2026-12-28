@@ -2,11 +2,13 @@
 
 Frontend e backend para editor de imagens com filtros e operações de processamento, usando Flask no backend e HTML/CSS/JS no frontend.
 
+> **Aviso sobre a IA:** a IA deste projeto é **simulada** — não há modelo de IA generativa nem chamada a API/serviço externo. O `filtro_ia` usa apenas filtros clássicos e determinísticos do OpenCV (`stylization`, `edgePreservingFilter`, `bilateralFilter`) quando o pacote opcional `opencv-python-headless` está instalado, ou um fallback com filtros do Pillow; `remover_fundo` é um flood-fill simulado a partir dos cantos; as demais operações (escala de cinza, realçar, rotacionar, redimensionar) são processamento clássico com Pillow. A mesma entrada e os mesmos parâmetros geram sempre a mesma saída.
+
 ## Stack
 
 - Backend: Flask + Python + Pillow (porta 5000)
 - Frontend: HTML/CSS/JS (porta 8080)
-- Processamento de imagem: Pillow (filtros como escala de cinza, realce, redimensionar, etc.)
+- Processamento de imagem: Pillow (escala de cinza, realce, rotação, redimensionamento etc.) + OpenCV opcional para o filtro de estilização; `remover_fundo` simulado com flood-fill
 
 ## Estrutura de pastas
 
@@ -59,8 +61,13 @@ Serviços:
 
 ## O que foi testado
 
-- `python -m py_compile run.py` — sintaxe do backend está correta
-- `git init`, `git add -A`, commit e push ao GitHub concluídos com sucesso
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Resultado verificado neste ambiente: **29 testes, 0 falhas** com OpenCV disponível (e **26 passed, 3 skipped** com `EDITOR_SEM_OPENCV=1`, exercitando o fallback Pillow). Os testes em `backend/tests/test_api.py` e `backend/tests/test_versoes_persistencia.py` cobrem health/capacidades, upload multipart e base64, operações (incluindo validações), versões/ramificações, persistência em disco, `filtro_ia` e o `remover_fundo` simulado (flood-fill).
 
 ## Links
 

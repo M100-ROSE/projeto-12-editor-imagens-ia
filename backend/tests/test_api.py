@@ -421,10 +421,11 @@ def test_remover_fundo_flood_fill_pelos_cantos(client):
     assert resultado.mode == "RGBA"
     assert resultado.size == (8, 8)
     # fundo conectado aos cantos -> transparente
-    for ponto in [(0, 0), (7, 0), (0, 7), (7, 7), (1, 4), (4, 1), (2, 2), (5, 5), (2, 5)]:
+    for ponto in [(0, 0), (7, 0), (0, 7), (7, 7), (1, 4), (4, 1), (0, 4), (4, 0)]:
         assert resultado.getpixel(ponto)[3] == 0, ponto
-    # miolo verde -> opaco e com a cor original
-    assert resultado.getpixel((4, 4)) == (10, 200, 30, 255)
+    # miolo verde (inclusive os cantos do bloco 4x4) -> opaco e com a cor original
+    for ponto in [(2, 2), (5, 5), (2, 5), (4, 4)]:
+        assert resultado.getpixel(ponto) == (10, 200, 30, 255), ponto
     # magenta ilhado dentro do miolo -> continua opaco
     assert resultado.getpixel((3, 3)) == (255, 0, 255, 255)
 
